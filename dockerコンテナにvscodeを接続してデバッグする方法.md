@@ -9,6 +9,7 @@
 **＜まだ docker image を作成していない場合＞**
 - Dockerファイル内に以下を追加してからbuidする
 > ENV LD_LIBRARY_PATH /home/${USER}/mujoco200/bin:${LD_LIBRARY_PATH}
+
 (ユーザー名は環境変数として受け渡せないのでハードコーディングするしかない？)
 
 ## メイン作業
