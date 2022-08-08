@@ -1,14 +1,16 @@
 ## 事前作業：mujocoパスの追加
-- vscodeのリモートコンテナ機能でデバッグするためには `/home/${USER}` 直下のmujocoパスが `LD_LIBRARY_PATH` にないと `import mujoco-py` ができない
-- そのため，ローカルと同じように以下のパスを追加する必要がある
-> LD_LIBRARY_PATH /home/${USER}/mujoco200/bin:${LD_LIBRARY_PATH}
+- vscodeのリモートコンテナ機能でdockerコンテナに入ると一部のパスが存在しないことになってしまう問題がある
+- 今回の場合では vscodeのターミナル上で /home/${USER}` 直下のmujocoパスが `LD_LIBRARY_PATH` から消えてしまうことが確認できた
+- そのため、このままであれば`import mujoco-py` ができない
+- ローカルと同じように以下のパスを追加する必要がある
+> LD_LIBRARY_PATH /home/${USER}/.mujoco/mujoco200/bin:${LD_LIBRARY_PATH}
 
 **＜すでに docker image を作成している場合＞**
 - 次のセクションで紹介している作業完了後に，vscodeのターミナル内でパスを追加
 
 **＜まだ docker image を作成していない場合＞**
 - Dockerファイル内に以下を追加してからbuidする
-> ENV LD_LIBRARY_PATH /home/${USER}/mujoco200/bin:${LD_LIBRARY_PATH}
+> ENV LD_LIBRARY_PATH /home/${USER}/.mujoco/mujoco200/bin:${LD_LIBRARY_PATH}
 
 (ユーザー名は環境変数として受け渡せないのでハードコーディングするしかない？)
 
