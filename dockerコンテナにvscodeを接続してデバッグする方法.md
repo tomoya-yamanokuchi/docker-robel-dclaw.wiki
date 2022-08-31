@@ -26,7 +26,8 @@
 
 
 ## vscodeのGUIでのファイル作成時の権限をrootにしない方法
-- 専用のjsonファイルに設定を追加することでできる
+- vscodeのGUI上でファイル作成・ディレクトリ作成を普通にするとroot権限になってしまいローカルから編集できない
+- 専用のjsonファイルに設定を追加することでroot権限になるのを防げる
 - 具体的には以下のファイルを編集する
  `~/.config/Code/User/globalStorage/ms-vscode-remote.remote-containers/imageConfigs/${docker_image_name}.json` 
 - 上記ファイルの中に `"remoteUser": "${username}"`を追加する（この`${username}`は起動しているコンテナのユーザ名に一致させる，不一致だとエラーattachでエラーになる）
