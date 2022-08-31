@@ -25,6 +25,14 @@
 8. pythonを実行する
 
 
+## vscodeのGUIでのファイル作成時の権限をrootにしない方法
+- 専用のjsonファイルに設定を追加することでできる
+- 具体的には以下のファイルを編集する
+ `~/.config/Code/User/globalStorage/ms-vscode-remote.remote-containers/imageConfigs/${docker_image_name}.json` 
+- 上記ファイルの中に `"remoteUser": "${username}"`を追加する（この`${username}`は起動しているコンテナのユーザ名に一致させる，不一致だとエラーattachでエラーになる）
+- （上記ファイルを編集後，すでにvscodeでattachしていた場合には一度終了して再度attachし直すことでuser権限でファイル作成できるようになる）
+
+
 ## workspaceFolderの変更
 - vscodeでコンテナに接続する際のワークスペースを変更したい場合には
 
